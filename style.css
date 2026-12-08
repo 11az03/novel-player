@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #171923;
+  --panel: rgba(31, 35, 51, 0.94);
+  --accent: #d7b4e8;
+  --text: #f4f0f7;
+  --muted: #9294a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 25%, #34304a 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.novel {
+  width: min(100%, 1100px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 28px 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topbar, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar {
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 3px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.scene-label, .footer {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.scene-label span {
+  color: var(--accent);
+  margin-left: 8px;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  margin: 18px 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(20, 23, 38, .05), rgba(20, 23, 38, .5)),
+    radial-gradient(ellipse at 50% 100%, #554761 0%, #34354d 48%, #252b40 100%);
+}
+
+.stage-decoration {
+  position: absolute;
+  inset: 0;
+  opacity: .4;
+  background-image:
+    radial-gradient(circle at 15% 20%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 78% 34%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 62% 12%, #fff 1px, transparent 2px);
+  background-size: 170px 150px, 220px 190px, 190px 180px;
+  pointer-events: none;
+}
+
+.character-wrap {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.character {
+  display: none;
+  max-width: 90%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 25px rgba(0,0,0,.25));
+  animation: appear .35s ease-out;
+}
+
+.character.visible {
+  display: block;
+}
+
+.character-placeholder {
+  display: none;
+  width: 160px;
+  height: 220px;
+  margin-bottom: 35px;
+  border-radius: 90px 90px 25px 25px;
+  background: linear-gradient(145deg, #c5a6d8, #70617e);
+  opacity: .22;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.character-placeholder.visible {
+  display: flex;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255,255,255,.5);
+  font-size: 9px;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+.dialogue {
+  flex-shrink: 0;
+  min-height: 160px;
+  padding: 22px 26px 15px;
+  border: 1px solid rgba(215,180,232,.2);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+.speaker {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.message {
+  min-height: 2.2em;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dialogue-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.next-indicator {
+  color: var(--accent);
+  animation: blink 1.2s infinite;
+}
+
+.footer {
+  padding-top: 15px;
+}
+
+@keyframes blink {
+  50% { opacity: .25; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .novel {
+    padding: 12px 12px 10px;
+  }
+
+  .stage {
+    margin: 12px 0;
+    min-height: 250px;
+    border-radius: 12px;
+  }
+
+  .dialogue {
+    min-height: 145px;
+    padding: 18px 17px 13px;
+  }
+
+  .footer {
+    font-size: 8px;
+  }
+}

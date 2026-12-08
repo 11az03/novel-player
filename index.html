@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171923">
+  <title>Novel Player</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./engine.js" defer></script>
+</head>
+<body>
+  <main class="novel" id="novel">
+    <header class="topbar">
+      <div class="logo">NOVEL <span>PLAYER</span></div>
+      <div class="scene-label">STORY <span id="progress">001 / 000</span></div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="stage-decoration"></div>
+      <div class="character-wrap">
+        <img id="character-image" class="character" alt="">
+        <div id="character-placeholder" class="character-placeholder">
+          <span>✦</span>
+        </div>
+      </div>
+      <div class="tap-hint">TAP ANYWHERE TO CONTINUE</div>
+    </section>
+
+    <section class="dialogue" id="dialogue" aria-live="polite">
+      <div class="dialogue-inner">
+        <div class="speaker" id="speaker">SYSTEM</div>
+        <p class="message" id="message">物語を読み込んでいます...</p>
+        <div class="dialogue-footer">
+          <span id="line-number">LINE 001</span>
+          <span class="next-indicator">▼</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>AN INTERACTIVE STORY</span>
+      <span id="status">LOADING...</span>
+    </footer>
+  </main>
+</body>
+</html>

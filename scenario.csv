@@ -1,4 +1,7 @@
 character,image,text
 少女,girl.png,こんにちは！
-主人公,,やあ。
-少女,girl_smile.png,今日はいい天気だね。
+主人公,girl_smile.png,やあ。待たせてごめん。
+少女,girl.png,ううん、今来たところだよ。
+少女,girl.png,今日はいい天気だね。
+少女,girl.png,それじゃあ、行こっか！
+主人公,girl_smile.png,もちろん。わかった。
