@@ -233,7 +233,6 @@ function returnToChapterSelect() {
 }
 
 elements.stage.addEventListener('click', nextLine);
-elements.dialogue.addEventListener('click', nextLine);
 elements.backButton.addEventListener('click', returnToChapterSelect);
 
 document.addEventListener('keydown', event => {
