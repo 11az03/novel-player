@@ -223,3 +223,202 @@ body {
     font-size: 8px;
   }
 }
+
+/* Chapter selection */
+[hidden] {
+  display: none !important;
+}
+
+.chapter-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px 4px 30px;
+}
+
+.chapter-heading {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.chapter-heading h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.chapter-lead {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 190px;
+  padding: 22px;
+  border: 1px solid rgba(215,180,232,.2);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(53,49,72,.92), rgba(31,35,51,.94));
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+.chapter-card:hover,
+.chapter-card:focus-visible {
+  border-color: var(--accent);
+  background: linear-gradient(145deg, rgba(70,59,88,.98), rgba(36,39,57,.98));
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.chapter-number {
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.chapter-card-title {
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+
+.chapter-card-description {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.chapter-card-action {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.chapter-note {
+  margin: 30px 0 0;
+  color: rgba(146,148,168,.65);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.reader-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  margin-top: 10px;
+}
+
+.back-button {
+  padding: 8px 12px;
+  border: 1px solid rgba(215,180,232,.22);
+  border-radius: 8px;
+  background: rgba(31,35,51,.7);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+  outline: none;
+}
+
+.reader-screen .stage {
+  min-height: 250px;
+}
+
+.reader-screen .dialogue {
+  cursor: pointer;
+}
+
+.chapter-empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .chapter-screen {
+    padding: 34px 2px 24px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 25px;
+  }
+
+  .chapter-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .chapter-card {
+    min-height: 155px;
+    padding: 18px;
+  }
+
+  .chapter-card-title {
+    margin-top: 12px;
+  }
+
+  .chapter-card-action {
+    padding-top: 14px;
+  }
+
+  .reader-toolbar {
+    margin-top: 4px;
+  }
+
+  .back-button {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .reader-screen .stage {
+    margin: 10px 0;
+    min-height: 220px;
+  }
+}
