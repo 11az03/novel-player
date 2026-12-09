@@ -422,3 +422,27 @@ body {
     min-height: 220px;
   }
 }
+
+
+.end-home-button {
+  display: block;
+  margin: 18px auto 2px;
+  padding: 10px 20px;
+  border: 1px solid rgba(215,180,232,.45);
+  border-radius: 8px;
+  background: rgba(215,180,232,.12);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.end-home-button:hover,
+.end-home-button:focus-visible {
+  border-color: var(--accent);
+  background: rgba(215,180,232,.22);
+  color: var(--text);
+  outline: none;
+}
