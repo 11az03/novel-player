@@ -96,7 +96,8 @@ body {
 }
 
 .character-wrap {
-  position: relative;
+  position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
   display: flex;
@@ -137,7 +138,7 @@ body {
 
 .tap-hint {
   position: absolute;
-  bottom: 18px;
+  top: 18px;
   left: 0;
   right: 0;
   text-align: center;
@@ -148,13 +149,19 @@ body {
 }
 
 .dialogue {
-  flex-shrink: 0;
-  min-height: 160px;
+  position: absolute;
+  z-index: 3;
+  left: clamp(12px, 4%, 42px);
+  right: clamp(12px, 4%, 42px);
+  bottom: clamp(12px, 3%, 28px);
+  min-height: 150px;
   padding: 22px 26px 15px;
-  border: 1px solid rgba(215,180,232,.2);
+  border: 1px solid rgba(215,180,232,.24);
   border-radius: 14px;
-  background: var(--panel);
-  box-shadow: 0 15px 40px rgba(0,0,0,.18);
+  background: rgba(11, 20, 59, .84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.28);
 }
 
 .speaker {
@@ -215,8 +222,11 @@ body {
   }
 
   .dialogue {
-    min-height: 145px;
-    padding: 18px 17px 13px;
+    left: 9px;
+    right: 9px;
+    bottom: 9px;
+    min-height: 138px;
+    padding: 16px 16px 12px;
   }
 
   .footer {
@@ -419,7 +429,12 @@ body {
 
   .reader-screen .stage {
     margin: 10px 0;
-    min-height: 220px;
+    min-height: 360px;
+  }
+
+  .reader-screen .character {
+    max-width: 100%;
+    max-height: 100%;
   }
 }
 
