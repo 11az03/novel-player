@@ -18,8 +18,7 @@ const elements = {
   progress: document.getElementById('progress'),
   lineNumber: document.getElementById('line-number'),
   status: document.getElementById('status'),
-  indicator: document.querySelector('.next-indicator'),
-  endHomeButton: document.getElementById('end-home-button')
+  indicator: document.querySelector('.next-indicator')
 };
 
 let scenario = [];
@@ -113,7 +112,6 @@ async function loadChapter(chapter) {
   elements.message.textContent = '物語を読み込んでいます...';
   elements.lineNumber.textContent = 'LINE 001';
   elements.indicator.textContent = '▼';
-  elements.endHomeButton.hidden = true;
   elements.image.classList.remove('visible');
   elements.placeholder.classList.remove('visible');
   elements.image.removeAttribute('src');
@@ -201,17 +199,13 @@ function showEnd() {
   elements.lineNumber.textContent = 'STORY COMPLETE';
   elements.indicator.textContent = '↻';
   elements.status.textContent = 'COMPLETED';
-  elements.endHomeButton.hidden = false;
 }
 
 function nextLine() {
   if (elements.readerScreen.hidden || scenario.length === 0) return;
 
   if (finished) {
-    currentIndex = 0;
-    finished = false;
-    elements.indicator.textContent = '▼';
-    showLine(currentIndex);
+    returnToChapterSelect();
     return;
   }
 
@@ -241,10 +235,6 @@ function returnToChapterSelect() {
 elements.stage.addEventListener('click', nextLine);
 elements.dialogue.addEventListener('click', nextLine);
 elements.backButton.addEventListener('click', returnToChapterSelect);
-elements.endHomeButton.addEventListener('click', event => {
-  event.stopPropagation();
-  returnToChapterSelect();
-});
 
 document.addEventListener('keydown', event => {
   if (event.code === 'Space' || event.code === 'Enter' ||
