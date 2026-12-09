@@ -6,40 +6,58 @@
   <meta name="theme-color" content="#171923">
   <title>Novel Player</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./chapters.js" defer></script>
   <script src="./engine.js" defer></script>
 </head>
 <body>
   <main class="novel" id="novel">
     <header class="topbar">
       <div class="logo">NOVEL <span>PLAYER</span></div>
-      <div class="scene-label">STORY <span id="progress">001 / 000</span></div>
+      <div class="scene-label" id="scene-label">CHAPTER SELECT</div>
     </header>
 
-    <section class="stage" id="stage">
-      <div class="stage-decoration"></div>
-      <div class="character-wrap">
-        <img id="character-image" class="character" alt="">
-        <div id="character-placeholder" class="character-placeholder">
-          <span>✦</span>
-        </div>
+    <section class="chapter-screen" id="chapter-screen">
+      <div class="chapter-heading">
+        <p class="eyebrow">YOUR STORY BEGINS HERE</p>
+        <h1>チャプターを選択</h1>
+        <p class="chapter-lead">読みたい物語を選んでください。</p>
       </div>
-      <div class="tap-hint">TAP ANYWHERE TO CONTINUE</div>
+      <div class="chapter-list" id="chapter-list" aria-label="チャプター一覧"></div>
+      <p class="chapter-note">SELECT A CHAPTER TO START READING</p>
     </section>
 
-    <section class="dialogue" id="dialogue" aria-live="polite">
-      <div class="dialogue-inner">
-        <div class="speaker" id="speaker">SYSTEM</div>
-        <p class="message" id="message">物語を読み込んでいます...</p>
-        <div class="dialogue-footer">
-          <span id="line-number">LINE 001</span>
-          <span class="next-indicator">▼</span>
-        </div>
+    <section class="reader-screen" id="reader-screen" hidden>
+      <div class="reader-toolbar">
+        <button class="back-button" id="back-button" type="button">← チャプター選択へ</button>
+        <span class="scene-label">STORY <span id="progress">001 / 000</span></span>
       </div>
+
+      <section class="stage" id="stage">
+        <div class="stage-decoration"></div>
+        <div class="character-wrap">
+          <img id="character-image" class="character" alt="">
+          <div id="character-placeholder" class="character-placeholder">
+            <span>✦</span>
+          </div>
+        </div>
+        <div class="tap-hint">TAP ANYWHERE TO CONTINUE</div>
+      </section>
+
+      <section class="dialogue" id="dialogue" aria-live="polite">
+        <div class="dialogue-inner">
+          <div class="speaker" id="speaker">SYSTEM</div>
+          <p class="message" id="message">チャプターを読み込んでいます...</p>
+          <div class="dialogue-footer">
+            <span id="line-number">LINE 001</span>
+            <span class="next-indicator">▼</span>
+          </div>
+        </div>
+      </section>
     </section>
 
     <footer class="footer">
       <span>AN INTERACTIVE STORY</span>
-      <span id="status">LOADING...</span>
+      <span id="status">SELECT A CHAPTER</span>
     </footer>
   </main>
 </body>
